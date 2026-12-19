@@ -23,6 +23,7 @@ from src.config import (
     SIM_SAMPLE_PATH,
 )
 from src.data.download import download_open_data
+from src.data.rasters import load_real_dataset, real_dataset_available
 from src.data.synthetic import generate_dataset
 from src.explain.shap_explain import compute_shap
 from src.models.ensemble import predict_ensemble, train_ensemble
@@ -49,9 +50,24 @@ def ensure_dirs() -> None:
 def load_or_generate_dataset(
     n_samples: int = 20000, seed: int = 42, force: bool = False
 ) -> pd.DataFrame:
-    """Charge le dataset existant ou le régénère s'il est absent/incomplet."""
+    """Charge le dataset existant ou le régénère s'il est absent/incomplet.
+
+    Si un jeu de données réel (rasters Sentinel-1/CHIRPS/SRTM) est présent
+    dans ``REAL_DATA_PATH`` et que ``force`` est False, il est utilisé en
+    priorité. Sinon, repli sur le dataset synthétique.
+    """
     ensure_dirs()
-    required = FEATURE_COLS + CAT_FEATURES
+    required = FEATURE_COLS + CAT_FEATURES + ["target"]
+    if not force and real_dataset_available():
+        try:
+            df = load_real_dataset()
+            missing = [col for col in required if col not in df.columns]
+            if not missing:
+                print(f"Dataset réel chargé : {len(df):,} pixels, prévalence = {df['target'].mean():.1%}")
+                return df
+            print(f"Dataset réel incomplet ({', '.join(missing)}) : repli synthétique.")
+        except Exception as exc:  # noqa: BLE001
+            print(f"Chargement réel impossible ({exc}) : repli synthétique.")
     if DATA_PATH.exists() and not force:
         df = pd.read_parquet(DATA_PATH)
         missing = [col for col in required if col not in df.columns]
