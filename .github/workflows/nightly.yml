@@ -1,0 +1,35 @@
+name: Nightly pipeline
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements-dev.txt') }}
+          restore-keys: ${{ runner.os }}-pip-
+      - name: Installer les dépendances
+        run: pip install -r requirements-dev.txt
+      - name: Pipeline rapide
+        run: python floodguard.py --quick
+      - name: Publier les artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: floodguard-artifacts
+          path: |
+            data_defi1/processed/metrics.json
+            data_defi1/processed/dashboard_data.json
+            docs/
+          retention-days: 14
