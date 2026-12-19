@@ -1,0 +1,4 @@
+zone,n_pixels,prevalence,roc_auc,average_precision,brier,recall_at_threshold,precision_at_threshold
+Littoral,682.000,0.526,0.795,0.802,0.185,0.981,0.568
+Nord / Niger,12142.000,0.065,0.862,0.416,0.048,0.609,0.292
+Sud / Ouémé,7176.000,0.187,0.863,0.616,0.103,0.862,0.380

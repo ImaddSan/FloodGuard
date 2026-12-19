@@ -1,0 +1,5 @@
+modele,roc_auc,average_precision,brier
+LightGBM,0.883,0.590,0.109
+XGBoost,0.885,0.596,0.115
+CatBoost,0.885,0.599,0.119
+Blending calibré,0.887,0.592,0.072

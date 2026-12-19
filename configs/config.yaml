@@ -1,0 +1,111 @@
+# FloodGuard Bénin — configuration centrale
+# Tous les réglages sensibles (features, seuils par zone, alertes SMS) sont ici.
+
+seed: 42
+samples: 20000
+
+paths:
+  base_dir: data_defi1
+  html_dashboard: floodguard_benin_dashboard.html
+  docs_dir: docs
+
+# Pondération du blending LightGBM / XGBoost / CatBoost
+blend_weights:
+  lgb: 0.35
+  xgb: 0.35
+  cat: 0.30
+
+features:
+  numeric:
+    - flow_acc
+    - slope
+    - twi
+    - hand_m
+    - dist_water_km
+    - precip_mean
+    - precip_max
+    - precip_anomaly
+    - precip_lag1
+    - precip_lag3
+    - precip_lag7
+    - precip_lag14
+    - precip_cum3
+    - precip_cum7
+    - precip_cum14
+  categorical:
+    - landcover
+  # Colonnes multipliées par le scénario pluie (+X %) dans la simulation de crise
+  scaled_by_rain_scenario:
+    - precip_mean
+    - precip_max
+    - precip_lag1
+    - precip_lag3
+    - precip_lag7
+    - precip_lag14
+    - precip_cum3
+    - precip_cum7
+    - precip_cum14
+
+training:
+  n_estimators: 250
+  quick_n_estimators: 120
+  n_splits: 5
+  learning_rate: 0.04
+
+# Trois profils d'inondation du Bénin (départements rattachés à chaque zone)
+zones:
+  Littoral:
+    - Littoral
+    - Atlantique
+    - Mono
+  Sud / Ouémé:
+    - Ouémé
+    - Plateau
+    - Couffo
+    - Zou
+    - Collines
+  Nord / Niger:
+    - Alibori
+    - Borgou
+    - Atacora
+    - Donga
+
+thresholds:
+  # Décalage (delta) ajouté au seuil F2 optimal global pour chaque zone.
+  # 0.0 = seuil national unique. À ajuster après validation terrain par zone.
+  zones:
+    Littoral: 0.0
+    Sud / Ouémé: 0.0
+    Nord / Niger: 0.0
+
+alerts:
+  levels: [Risque Faible, Vigilance Jaune, Vigilance Orange, Alerte Rouge]
+  sms_min_level: Vigilance Orange
+  cooldown_hours: 12
+  hysteresis_margin: 0.9
+  sms_max_length: 320
+  default_language: fr
+  languages: [fr, fon, yo, dendi]
+  # Traductions fon / yoruba / dendi : brouillons indicatifs,
+  # à faire valider par des locuteurs natifs avant tout envoi réel.
+  templates:
+    fr:
+      Alerte Rouge: "FLOODGUARD URGENCE - {commune} : risque d'inondation très élevé ({score}%). Évacuez les bas-fonds et protégez les récoltes."
+      Vigilance Orange: "FLOODGUARD ALERTE - {commune} : risque d'inondation élevé ({score}%). Préparez-vous et évitez les bas-fonds."
+      Vigilance Jaune: "FLOODGUARD VIGILANCE - {commune} : risque d'inondation modéré ({score}%). Restez attentif aux consignes."
+      Risque Faible: "FLOODGUARD - {commune} : risque d'inondation faible ({score}%). Surveillance normale."
+    fon:
+      Alerte Rouge: "FLOODGUARD URGENCE - {commune} : afɔku sin gbɔn tawun ɖo ({score}%). Yi ji to, kpen ɖo agble nu."
+      Vigilance Orange: "FLOODGUARD - {commune} : afɔku sin gbɔn ɖo ({score}%). Sɔgbe, yi ji to."
+      Vigilance Jaune: "FLOODGUARD - {commune} : sin gbɔn afɔku kpɛɖe ɖo ({score}%). Nɔ ku nu."
+      Risque Faible: "FLOODGUARD - {commune} : afɔku sin gbɔn ma ɖo o ({score}%)."
+    yo:
+      Alerte Rouge: "FLOODGUARD URGENCE - {commune} : ewu ikun omi ga pupọ ({score}%). Ẹ lọ si ibi giga, ẹ dabobo oko."
+      Vigilance Orange: "FLOODGUARD - {commune} : ewu ikun omi ga ({score}%). Ẹ mura, ẹ yẹra fun ibi pẹtẹlẹ."
+      Vigilance Jaune: "FLOODGUARD - {commune} : ewu ikun omi kekere ({score}%). Ẹ ma farabalẹ."
+      Risque Faible: "FLOODGUARD - {commune} : ewu ikun omi kere ({score}%)."
+    dendi:
+      Alerte Rouge: "FLOODGUARD URGENCE - {commune} : hari boro ga tawun ({score}%). Kwa yi danga zugu."
+      Vigilance Orange: "FLOODGUARD - {commune} : hari boro ga ({score}%). Kwa sada."
+      Vigilance Jaune: "FLOODGUARD - {commune} : hari boro kpɛ̃ ({score}%)."
+      Risque Faible: "FLOODGUARD - {commune} : hari boro si ga ({score}%)."
