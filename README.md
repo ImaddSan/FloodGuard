@@ -2,6 +2,10 @@
 
 Système d'alerte précoce aux inondations par IA — Bénin
 
+![CI](https://github.com/ImaddSan/FloodGuard/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Projet réalisé dans le cadre du **Deep Learning IndabaX Bénin 2026**, Défi 1 : *Résilience climatique*.
 
 📓 Notebook : [Google Colab](https://colab.research.google.com/drive/12sUKjGUHnifNtBnWk_XF5eH9k1N9XBB_?usp=sharing)
