@@ -5,3 +5,29 @@ data_defi1/
 .streamlit/
 .pytest_cache/
 .ruff_cache/
+
+# Données brutes / rasters / archives / staging (ne jamais committer)
+data_raw/
+raw/
+staging/
+*.nc
+*.nc4
+*.tif
+*.tiff
+*.hgt
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.parquet
+*.pkl
+*.joblib
+*.npy
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
