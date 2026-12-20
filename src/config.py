@@ -121,6 +121,7 @@ METRICS_PATH = PROCESSED_DIR / "metrics.json"
 SHAP_PATH = PROCESSED_DIR / "shap_importance.json"
 SHAP_ZONE_PATH = PROCESSED_DIR / "shap_by_zone.json"
 DASHBOARD_JSON = PROCESSED_DIR / "dashboard_data.json"
+REAL_DATA_PATH = PROCESSED_DIR / "real_dataset.parquet"
 SIM_SAMPLE_PATH = PROCESSED_DIR / "simulation_sample.parquet"
 ALERT_STATE_PATH = PROCESSED_DIR / "alert_state.json"
 HTML_PATH = ROOT_DIR / CONFIG["paths"]["html_dashboard"]
