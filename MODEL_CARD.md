@@ -19,33 +19,12 @@ d'inondation à court terme (3 à 7 jours).
 - Données réelles prévues : masques Sentinel-1 du lot corrigé du 10 novembre 2026
   (`0` = eau permanente, `1` = pixels inondés, nodata = hors plaine inondable > 15 m),
   CHIRPS quotidien, SRTM, série WSE du lac Nokoué (une station, en mètres, pas de 20 min).
+- Les fichiers du 30 octobre 2026 sont erronés et ne doivent pas être utilisés.
 
-## Métriques (validation croisée 5 folds, scores calibrés)
+## Métriques (données synthétiques — provisoires)
 
-| Métrique | Valeur |
-|---|---|
-| ROC-AUC | 0,887 |
-| PR-AUC | 0,592 |
-| F2-score | 0,651 |
-| Précision | 0,374 |
-| Rappel | 0,798 |
-| F1 | 0,510 |
-| Exactitude | 0,808 |
-| Brier (après calibration) | 0,072 |
-| Seuil optimal (F2) | 0,148 |
-
-Par zone : Littoral (AUC 0,795, rappel 0,981), Sud/Ouémé (0,863, 0,862),
-Nord/Niger (0,862, 0,609). Les métriques de calibration sont optimistes car
-la calibration est ajustée et évaluée sur les mêmes prédictions out-of-fold.
-
-## Utilisation prévue
-
-- Appuyer la décision humaine (autorités communales, agriculteurs) par un score
-  de risque et un niveau d'alerte par zone.
-- Génération de SMS multilingues (français, anglais, yoruba, fon) avec
-  hystérésis, cooldown 12 h et escalade immédiate.
-
-## Métriques (validation croisée 5 folds, scores calibrés)
+Validation croisée 5 folds, scores calibrés. Ces chiffres sont **synthétiques**
+et ne valident pas le modèle sur le terrain.
 
 | Métrique | Valeur |
 |---|---|
@@ -62,6 +41,11 @@ la calibration est ajustée et évaluée sur les mêmes prédictions out-of-fold
 Par zone : Littoral (AUC 0,795, rappel 0,981), Sud/Ouémé (0,863, 0,862),
 Nord/Niger (0,862, 0,609). Les métriques de calibration sont optimistes car
 la calibration est ajustée et évaluée sur les mêmes prédictions out-of-fold.
+
+**Métriques réelles : en attente d'exécution du notebook Colab**
+(`notebooks/floodguard_s1_audit_and_prep.ipynb`) sur le lot Sentinel-1 corrigé
+et le CSV WSE du lac Nokoué. Elles remplaceront ce tableau dès que le benchmark
+réel sera produit (sorties attendues : `benchmark_real.json`, `real_dataset.parquet`).
 
 ## Utilisation prévue
 
@@ -79,9 +63,12 @@ la calibration est ajustée et évaluée sur les mêmes prédictions out-of-fold
   sans suppression silencieuse).
 - Licence de réutilisation des masques Sentinel-1 / CSV Nokoué non confirmée
   auprès de Noémie Ferdinand (LEGOS) : aucune donnée brute committée ni redistribuée.
-- Citation obligatoire pour toute publication de résultats :
-  DOI `10.1016/j.ejrh.2025.102965`.
 - Faible densité d'événements par zone (biais de classes).
 - Les traductions SMS (yoruba, fon) sont des brouillons à valider par des
   locuteurs natifs.
 - Le modèle ne remplace pas une expertise locale ni une décision officielle.
+
+## Citation
+
+Toute publication de résultats doit citer les données sources :
+DOI `10.1016/j.ejrh.2025.102965`.
